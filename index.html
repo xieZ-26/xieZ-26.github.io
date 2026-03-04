@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的网站 - xie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', '微软雅黑', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #4a3f6e;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .info-box {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.1);
+        }
+        .info-box p {
+            margin: 15px 0;
+            font-size: 1.2em;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+        .info-box i {
+            display: inline-block;
+            width: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .success-tag {
+            background: #48bb78;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.1em;
+            margin: 15px 0;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(72,187,120,0.3);
+        }
+        .footer {
+            margin-top: 30px;
+            color: #718096;
+            font-size: 0.9em;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ 网站运行成功 ✨</h1>
+        
+        <div class="success-tag">
+            ✅ IIS 网站已正常启动
+        </div>
+
+        <div class="info-box">
+            <p><i>📁</i> <strong>物理路径：</strong> D:\web站点</p >
+            <p><i>🌐</i> <strong>访问地址：</strong> http://localhost:8080 或 http://127.0.0.1:8080</p >
+            <p><i>⚙️</i> <strong>应用程序池：</strong> xie</p >
+            <p><i>📌</i> <strong>网站名称：</strong> xie</p >
+            <p><i>🔧</i> <strong>当前时间：</strong> <span id="current-time"></span></p >
+        </div>
+
+        <p style="font-size: 1.2em; color: #4a5568;">
+            🎉 恭喜！你的网站已经成功部署在 IIS 上。<br>
+            <span style="font-size: 0.9em; color: #718096;">这是默认首页，你可以替换成自己的网站内容。</span>
+        </p >
+
+        <div class="footer">
+            ⚡ 由 IIS 强力驱动 · 编码 UTF-8 无乱码<br>
+            <a href=" ">管理后台</a > | <a href="#">文档中心</a > | <a href="#">技术支持</a >
+        </div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const timeString = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
